@@ -1,0 +1,10 @@
+---
+/**
+ * Gibt einen übernommenen Seitenabschnitt (statisches HTML aus src/fragments) aus
+ * und ersetzt den Platzhalter __BASE__ durch den Basis-Pfad der Seite.
+ */
+interface Props { html: string }
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const out = Astro.props.html.replaceAll('__BASE__', base);
+---
+<Fragment set:html={out} />

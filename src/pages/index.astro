@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Html from '../components/Html.astro';
+import header from '../fragments/header-109.html?raw';
+import page from '../fragments/wp-page-31.html?raw';
+import footer from '../fragments/footer-28.html?raw';
+const styles = ['widget-image', 'widget-heading', 'widget-icon-list', 'accordion-31', 'widget-video', 'shapes', 'anim-fadeInLeft', 'widget-icon-box', 'anim-fadeInRight', 'widget-counter', 'anim-fadeInUp', 'page-31', 'page-109', 'page-28'];
+---
+<Base
+  title="Putzfrau Zürich - Zuverlässige Reinigung für Ihr Zuhause"
+  description="Bei Ihre Putzfrau.ch übernehmen wir die regelmässige Reinigung bei Ihnen zu Hause. Damit Ihr Feierabend wieder Ihnen gehört."
+  styles={styles}
+  bodyClass="home page elementor-default elementor-kit-8 elementor-page elementor-page-31"
+>
+  <Html slot="header" html={header} />
+  <Html html={page} />
+  <Html slot="footer" html={footer} />
+</Base>

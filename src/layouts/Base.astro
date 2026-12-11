@@ -1,0 +1,39 @@
+---
+interface Props {
+  title: string;
+  description?: string | null;
+  /** CSS-Dateien aus public/css in Ladereihenfolge */
+  styles: string[];
+  bodyClass?: string;
+  mainClass?: string;
+}
+const { title, description, styles, bodyClass = '', mainClass = 'site-main' } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const core = ['hello-reset', 'hello-theme', 'frontend', 'components', 'accordion', 'page-8'];
+const tail = ['theme-style', 'theme-global'];
+const all = [...new Set([...core, ...styles, ...tail])];
+---
+<!doctype html>
+<html lang="de-CH" data-base={base}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href={`${base}media/2026/03/site-favicon.svg`} type="image/svg+xml" />
+    <link rel="preload" href={`${base}media/2026/06/Poppins-Regular.ttf`} as="font" type="font/ttf" crossorigin />
+    {all.map((s) => <link rel="stylesheet" href={`${base}css/${s}.css`} />)}
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link screen-reader-text" href="#content">Zum Inhalt springen</a>
+    <slot name="header" />
+    <main id="content" class={mainClass}>
+      <div class="page-content">
+        <slot />
+      </div>
+    </main>
+    <slot name="footer" />
+    <script is:inline defer src={`${base}js/site.js`}></script>
+  </body>
+</html>

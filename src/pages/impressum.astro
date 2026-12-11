@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Html from '../components/Html.astro';
+import page from '../fragments/wp-page-52.html?raw';
+import footer from '../fragments/footer-28.html?raw';
+const styles = ['widget-heading', 'widget-icon-list', 'widget-video', 'shapes', 'accordion-52', 'page-52', 'page-28'];
+---
+<Base title="Impressum - ihrePutzfrau.ch" styles={styles} bodyClass="page elementor-default elementor-kit-8 elementor-page elementor-page-52">
+  <Html html={page} />
+  <Html slot="footer" html={footer} />
+</Base>

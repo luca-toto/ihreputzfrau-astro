@@ -1,0 +1,162 @@
+---
+/**
+ * Mehrstufiges Formular (ersetzt Gravity Forms).
+ * Eine Frage pro Schritt, Validierung im Browser, Versand per fetch an
+ * einen frei wählbaren Endpunkt (PUBLIC_FORM_ENDPOINT). Ohne Endpunkt läuft
+ * das Formular im Testmodus und zeigt nur die Bestätigung an.
+ */
+export type Field =
+  | { type: 'text' | 'email' | 'tel' | 'date'; name: string; label: string; required?: boolean; placeholder?: string; hint?: string }
+  | { type: 'radio' | 'checkbox'; name: string; label: string; required?: boolean; options: string[]; hint?: string }
+  | { type: 'file'; name: string; label: string; required?: boolean; hint?: string; accept?: string }
+  | { type: 'consent'; name: string; label: string; text: string; required?: boolean };
+
+interface Props {
+  id: string;
+  variant: 'kontakt' | 'bewerbung';
+  fields: Field[];
+  subject: string;
+  doneTitle: string;
+  doneText: string;
+}
+const { id, variant, fields, subject, doneTitle, doneText } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const hasFiles = fields.some((f) => f.type === 'file');
+---
+<form
+  class={`ip-form ip-form--${variant}`}
+  id={id}
+  data-endpoint={endpoint}
+  method="post"
+  action={endpoint || '#'}
+  enctype={hasFiles ? 'multipart/form-data' : undefined}
+  novalidate
+>
+  <input type="hidden" name="_subject" value={subject} />
+  {variant === 'bewerbung' && <div class="ip-form__progress" aria-hidden="true"><span></span></div>}
+  {fields.map((f, i) => (
+    <fieldset class="ip-form__step" data-step={i} hidden={i > 0}>
+      {f.type === 'radio' || f.type === 'checkbox' ? (
+        <>
+          <legend class="ip-form__label">{f.label}{f.required && <span class="ip-form__req">(erforderlich)</span>}</legend>
+          <div class="ip-form__choices" data-required={f.required ? 'group' : undefined}>
+            {f.options.map((o) => (
+              <label class="ip-form__choice">
+                <input type={f.type} name={f.type === 'checkbox' ? `${f.name}[]` : f.name} value={o} />
+                <span>{o}</span>
+              </label>
+            ))}
+          </div>
+        </>
+      ) : f.type === 'consent' ? (
+        <>
+          <legend class="ip-form__label">{f.label}{f.required && <span class="ip-form__req">(erforderlich)</span>}</legend>
+          <label class="ip-form__consent">
+            <input type="checkbox" name={f.name} value="ja" required={f.required} />
+            <span set:html={f.text.replaceAll('__BASE__', base)} />
+          </label>
+        </>
+      ) : (
+        <>
+          <label class="ip-form__label" for={`${id}-${f.name}`}>{f.label}{f.required && <span class="ip-form__req">(erforderlich)</span>}</label>
+          {f.type === 'file' ? (
+            <input id={`${id}-${f.name}`} type="file" name={f.name} accept={f.accept} required={f.required} />
+          ) : (
+            <input
+              id={`${id}-${f.name}`}
+              type={f.type}
+              name={f.name}
+              required={f.required}
+              placeholder={'placeholder' in f ? f.placeholder : undefined}
+              autocomplete={f.type === 'email' ? 'email' : f.type === 'tel' ? 'tel' : f.name === 'name' ? 'name' : undefined}
+            />
+          )}
+        </>
+      )}
+      {'hint' in f && f.hint && <p class="ip-form__hint">{f.hint}</p>}
+      <p class="ip-form__error" role="alert" hidden>Dieses Feld ist erforderlich.</p>
+    </fieldset>
+  ))}
+  <div class="ip-form__nav">
+    <button type="button" class="ip-form__btn ip-form__btn--ghost" data-prev hidden>Zurück</button>
+    <button type="button" class="ip-form__btn" data-next>{variant === 'bewerbung' ? 'Weiter →' : 'Weiter'}</button>
+    <button type="submit" class="ip-form__btn" data-submit hidden>Absenden</button>
+  </div>
+  <div class="ip-form__done" hidden>
+    <h2>{doneTitle}</h2>
+    <p>{doneText}</p>
+  </div>
+</form>
+
+<script is:inline define:vars={{ id }}>
+  (() => {
+    const form = document.getElementById(id);
+    if (!form) return;
+    const steps = [...form.querySelectorAll('.ip-form__step')];
+    const prev = form.querySelector('[data-prev]'), next = form.querySelector('[data-next]'), submit = form.querySelector('[data-submit]');
+    const bar = form.querySelector('.ip-form__progress span');
+    const nav = form.querySelector('.ip-form__nav'), done = form.querySelector('.ip-form__done');
+    let cur = 0;
+
+    const valid = (step, show) => {
+      const err = step.querySelector('.ip-form__error');
+      let ok = true, msg = 'Dieses Feld ist erforderlich.';
+      const group = step.querySelector('[data-required="group"]');
+      if (group) ok = !!group.querySelector('input:checked');
+      step.querySelectorAll('input[required]').forEach((inp) => {
+        if (inp.type === 'checkbox') { if (!inp.checked) ok = false; return; }
+        if (inp.type === 'file') { if (!inp.files.length) ok = false; return; }
+        if (!inp.value.trim()) ok = false;
+        else if (!inp.checkValidity()) { ok = false; msg = inp.type === 'email' ? 'Bitte eine gültige E-Mail-Adresse eingeben.' : 'Bitte die Eingabe prüfen.'; }
+      });
+      step.querySelectorAll('input[type=file]').forEach((inp) => {
+        if (inp.files[0] && inp.files[0].size > 10 * 1024 * 1024) { ok = false; msg = 'Die Datei ist grösser als 10 MB.'; }
+      });
+      if (show) { err.textContent = msg; err.hidden = ok; }
+      return ok;
+    };
+    const render = () => {
+      steps.forEach((s, i) => (s.hidden = i !== cur));
+      prev.hidden = cur === 0;
+      const last = cur === steps.length - 1;
+      next.hidden = last; submit.hidden = !last;
+      if (bar) bar.style.width = ((cur + 1) / steps.length) * 100 + '%';
+      if (form.classList.contains('ip-form--bewerbung')) next.disabled = !valid(steps[cur], false);
+    };
+    const go = (d) => {
+      if (d > 0 && !valid(steps[cur], true)) return;
+      cur = Math.max(0, Math.min(steps.length - 1, cur + d));
+      render();
+      const f = steps[cur].querySelector('input'); if (f) f.focus({ preventScroll: true });
+    };
+    next.addEventListener('click', () => go(1));
+    prev.addEventListener('click', () => go(-1));
+    form.addEventListener('input', () => { steps[cur].querySelector('.ip-form__error').hidden = true; render(); });
+    form.addEventListener('change', () => render());
+    form.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox' && e.target.type !== 'radio') {
+        e.preventDefault(); cur === steps.length - 1 ? form.requestSubmit() : go(1);
+      }
+    });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!valid(steps[cur], true)) return;
+      submit.disabled = true;
+      const endpoint = form.dataset.endpoint;
+      try {
+        if (endpoint) {
+          const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error(String(res.status));
+        }
+        steps.forEach((s) => (s.hidden = true)); nav.hidden = true; done.hidden = false;
+        if (bar) bar.style.width = '100%';
+      } catch {
+        const err = steps[cur].querySelector('.ip-form__error');
+        err.textContent = 'Senden fehlgeschlagen. Bitte versuchen Sie es erneut oder schreiben Sie an info@ihreputzfrau.ch.';
+        err.hidden = false; submit.disabled = false;
+      }
+    });
+    render();
+  })();
+</script>

@@ -1,0 +1,12 @@
+---
+/**
+ * Gibt einen Abschnitt aus und setzt an der Stelle <div data-form-slot="…"></div>
+ * den Inhalt des Default-Slots ein (z. B. ein Formular).
+ */
+import Html from './Html.astro';
+interface Props { html: string; slotMarker?: string }
+const { html, slotMarker } = Astro.props;
+const [before, after] = slotMarker && html.includes(slotMarker) ? html.split(slotMarker) : [html, null];
+---
+<Html html={before} />
+{after !== null && <><slot /><Html html={after} /></>}

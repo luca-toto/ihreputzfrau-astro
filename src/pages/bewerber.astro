@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Html from '../components/Html.astro';
+import header from '../fragments/header-3687.html?raw';
+import page from '../fragments/wp-page-3676.html?raw';
+import footer from '../fragments/footer-3895.html?raw';
+const styles = ['widget-image', 'widget-heading', 'widget-icon-list', 'accordion-3676', 'anim-grow', 'anim-fadeInRight', 'widget-icon-box', 'anim-fadeInLeft', 'page-3676', 'page-3687', 'page-3895'];
+---
+<Base title="Bewerber - ihrePutzfrau.ch" styles={styles} bodyClass="page elementor-default elementor-kit-8 elementor-page elementor-page-3676">
+  <Html slot="header" html={header} />
+  <Html html={page} />
+  <Html slot="footer" html={footer} />
+</Base>

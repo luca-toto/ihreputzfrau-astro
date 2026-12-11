@@ -1,0 +1,490 @@
+/* Basis-Styles ihrePutzfrau.ch */
+
+/*----------------------------------------------------------------*/
+/* Add your custom CSS below this line
+/*----------------------------------------------------------------*/
+/* . */
+body{
+	overflow-x: hidden !important;
+}
+.bg_contain{
+	background-size: contain !important;
+}
+.m-0 p{
+	margin: 0;
+}
+.ih_logo{
+    cursor: pointer;
+}
+.logo_text {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-2px);
+    transition: 0.9s all;
+}
+
+.ih_logo:hover + .logo_text,
+.logo_text:hover {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+.logo_text svg{
+	width: 100% !important;
+}
+.bg_100{
+	background-size: 100% 100%!important;
+}
+.weight_700{
+font-weight: 700;
+}
+
+.hero_bg .elementor-background-video-container{
+    width: 100%;
+    height: 100%;
+}
+
+.hero_bg .elementor-background-video-hosted{
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: fill !important;
+}
+.hero_bg{
+/*     min-height: 115vh; */
+/* 	    margin-top: -84px; */
+}
+.icon_hover svg{
+	transition: 0.4s all;
+}
+.icon_hover:hover svg{
+	transform: scale(1.09);
+}
+.z_index_auto{
+	z-index: auto !important;
+}
+/* FAQS */
+.faq-sec-sty .eael-accordion-list .elementor-tab-title {
+    flex-direction: row-reverse;
+    padding-right:0px;
+    padding-left:0px;
+}
+
+.faq-sec-sty .eael-accordion-content {
+    padding-top: 0px !important;
+    position:relative;
+   top:-15px !important;
+}
+
+.faq-sec-sty .eael-accordion-content p {
+    width: 88%;
+}
+
+.eael-accordion-list {
+    background-color: #FFF7E9;
+    border-radius: 12px;
+    padding-left: 45px;
+}
+
+/*  */
+
+/* .bg_111{
+	background-size: 100% 111% !important;
+} */
+
+
+
+/* Default slide */
+.swiper-slide {
+    transition: all 0.4s ease;
+}
+
+/* Left & right slides */
+.swiper-slide-prev,
+.swiper-slide-next {
+    margin-top: 100px;
+}
+
+/* Active center slide */
+.swiper-slide-active {
+    margin-top: 0;
+}
+    
+.gform_page_footer input[type="button"], .gform_page_footer input[type="submit"]{
+background-color: #FCB814 !important;
+	    width: max-content !important;
+}
+.gform_page_footer #gform_submit_button_2{
+	width: max-content !important;
+}
+.legal_page_text h2{
+	font-size: 24px !important;
+	font-weight: 500!important;
+	color: #231f20 !important;
+}
+.legal_page_text h3{
+	font-size: 20px !important;
+	font-weight: 500!important;
+	color: #231f20 !important;
+}
+.legal_page_text h4{
+	font-size: 18px !important;
+	font-weight: 500!important;
+	color: #231f20 !important;
+}
+.page-id-52 .footer_main nav{
+	display: none;
+}
+.bg_fixed{
+	background-attachment: fixed !important;
+	background-size:contain !important;
+	background-repeat: repeat !important;
+}
+
+
+
+
+
+/* cookie banner */
+.brlbs-basis-3\/12{
+	display: none !important;
+}
+    .brlbs-cmpnt-container .lg\:brlbs-basis-6\/12 {
+        flex-basis: 61%;
+    }
+    .brlbs-cmpnt-container .lg\:brlbs-basis-3\/12 {
+        flex-basis: 39%;
+    }
+
+/* cookie end */
+
+
+.legal_page_text p h3, .legal_page_text p h4, .legal_page_text p h5{
+	color: #231f20 !important;
+}
+
+
+
+
+.pink_section{
+    position: relative;
+    background: #fff7e9;
+    margin-top: -120px;   /* Adjust */
+
+
+}
+
+.pink_section:before{
+      content: "";
+    position: absolute;
+    left: 0;
+    top: -175px;
+    width: 100%;
+    height: 175px;
+    background: #fff7e9;
+    border-radius: 50% 50% 0 0 / 18% 100% 0 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Media Queries */
+
+
+@media only screen and (max-width: 1600px) and (min-width: 1440px)  {
+	.hero_video video{
+	height: 107vh !important;
+}
+}
+@media only screen and (max-width: 1440px) and (min-width: 1366px)  {
+	
+	.my_lottie{
+		--lottie-container-width: 86%!important;
+	}
+	
+	
+	.hero_video video{
+	height: 112vh !important;
+}
+	.hero_bg {
+		min-height: 112vh;
+	}
+/* 	.Jeder_7{
+		margin-top: -490px;
+	} */
+	.girl_img{
+		bottom: -100px !important;
+		    right: -140px!important;
+		width: 20%!important;
+	}
+	.table_section{
+		min-height: 52vh;
+	}
+	.was_passiert{
+		margin-top: 94px;
+	}
+}
+
+@media only screen and (max-width: 1366px) and (min-width: 1301px)  {
+	.map_section_text_wrapper{
+		--content-width: 1195px !important;
+	}
+	.dog_img{
+		    right: 8px !important;
+	}
+	.table_section{
+		margin-left: -70px;
+	}
+	.uber_section{
+		min-height: 820px;
+	}
+	.uber_section .e-con-inner{
+		    width: 90%;
+	}
+	
+	
+.bg_111{
+/* 	    min-height: 70vh !important; */
+	        min-height: 842px !important;
+}	
+}
+
+
+@media only screen and (max-width: 1300px) and (min-width: 1280px)  {
+	    .elementor-31 .elementor-element.elementor-element-736980e{
+        min-height: 808px !important;
+}
+	
+	.hero_video video{
+		height: 100vh !important;
+	}
+	.table_section{
+		margin-left: -70px;
+	}
+	
+	.girl_img{
+		bottom: -75px !important;
+		    right: -108px!important;
+		width: 20%!important;
+	}
+	
+}
+
+@media only screen and (max-width: 1280px) and (min-width: 1024px)  {
+	
+	.dog_2{
+		right: 42px !important;
+		top: -218px!important;
+	}
+		.map_section_text_wrapper{
+		--content-width: 1142px !important;
+	}
+	        
+	.was_passiert{
+		margin-top: 105px;
+	}
+	.uber_section {
+		min-height: 824px;
+	}
+	
+	.uber_section .e-con-inner{
+		width: 92%;
+	}
+}
+@media only screen and (max-width: 1024px) and (min-width: 820px) {
+   .hero_video video {
+		height: 78vh!important;
+	}
+	
+	
+		.map_section_text_wrapper{
+		width: 910px !important;
+	}
+	
+	.bg_cover{
+		background-size:cover !important;
+	}
+}
+
+@media only screen and (max-width: 820px) and (min-width: 768px)  {
+	.brlbs-cmpnt-container .lg\:brlbs-basis-6\/12 {
+        flex-basis: 100%;
+    }
+    .brlbs-cmpnt-container .lg\:brlbs-basis-3\/12 {
+        flex-basis: 100%;
+    }
+	.about_pic img{
+		height: 554px;
+    object-fit: cover;
+    object-position: left;
+	}
+	.reviews_wrapper{
+		margin-bottom: -60px;
+	}
+	.footer_main{
+		min-height: 78vh !important;
+        background-size: cover !important;
+	}
+	
+	.dog_img{
+		padding: 110px 100px 0px 0px !important;
+	}
+/* 	.about_main_wrapper{
+		padding-bottom: 0;
+	} */
+	
+	
+	.dog_2 {
+		top: -110px !important;
+		right: 40px !important;
+	}
+	.dog_img {
+		top: -72px !important;
+	}
+
+	.m-0-tab p{
+		margin: 0 !important;
+	}
+	.hero_bg {
+		 --min-height: 64vh !important;
+	}
+	 .hero_video video {
+        height: 64vh !important;
+    }
+	
+	.bg_cover{
+		background-size:cover !important;
+	}
+	    .map_section_text_wrapper {
+        width: 100% !important;
+    }
+/* 	.Jeder_7  {
+		margin-top: -270px;
+	} */
+/* 	.girl_img{
+		display: none;
+	} */
+	.table_section {
+		min-height: auto !important;
+	}
+	.table_white_bg{
+		--width: 684px !important;
+	} 
+	.merkmale_heading{
+		margin-bottom: 44px!important;
+	}
+	.warum_col{
+		min-height: 525px;
+	}
+/* 	.footer_main{
+		min-height: 62vh;
+	} */
+	
+}
+
+
+@media (max-width: 778px) and (min-width: 768px)  {
+	.table_white_bg{
+		margin: auto !important;
+	}
+    .dog_img{
+        padding: 8px 72px 0px 0px !important;
+    }
+	.clothes_img{
+		padding: 46px 0px 0px 0px !important;
+	}
+}
+
+ 
+
+
+@media only screen and (max-width: 766px) {
+	.pink_section:before {
+    border-radius: 68% 74% 0 0 / 4% 100% 0 0;
+}
+	h2#BorlabsCookiePreferencesA11YHeadline {
+    font-size: 14px;
+}
+	.brlbs-cmpnt-container .lg\:brlbs-basis-6\/12 {
+        flex-basis: 100%;
+    }
+    .brlbs-cmpnt-container .lg\:brlbs-basis-3\/12 {
+        flex-basis: 100%;
+    }
+	img.cookie-logo.brlbs-dialog-logo.brlbs-mr-2{
+		height: 28px !important;
+	}
+	.legal_page_text, .legal_page_text a{
+    overflow-wrap: anywhere;
+}
+	
+	.footer_main nav ul li a{
+		padding: 5px 20px !important;
+	}
+	
+	
+	span.eael-accordion-tab-title{
+		font-size:18px !important;
+	}
+	.eael-accordion-list {
+    padding-left: 10px;
+}
+	.mob_list li{
+		display: block !important;
+	}
+	.mob_list li span.elementor-icon-list-icon{
+		    justify-self: center;
+		margin-bottom: 10px;
+	}
+	.girl_img{
+		display: none;
+	}
+	.bg_cover{
+		background-size: cover !important;
+	}
+	
+.bg_111{
+/*  	    background-size: 100% 111% !important; */
+	background-color: #FCB814;
+}
+	ul#menu-1-d66b88a{
+		    justify-content: center;
+		display: block;
+		margin: auto;
+	}
+	ul#menu-1-d66b88a a{
+		    justify-content: center;
+	}
+	.bg_size_unset{
+    background-size: 100% !important;
+		        background-position: top center;
+	}
+	.position_unset1{
+		position: unset!important;
+	}
+}
+
+
+@media only screen and (max-width: 390px) {
+	.cloud_para1{
+		margin-right: 32px !important;
+	}
+.legal_page_text, .legal_page_text a{
+    overflow-wrap: anywhere;
+}
+}
+
+
+
+
+/* Media Queries end */

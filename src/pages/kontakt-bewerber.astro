@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import StepForm from '../components/StepForm.astro';
+import page from '../fragments/wp-page-3909.html?raw';
+import { bewerbungFields } from '../data/forms';
+---
+<Base title="Bewerbung - ihrePutzfrau.ch" styles={['page-3909']} bodyClass="page elementor-default elementor-kit-8 elementor-page elementor-page-3909">
+  <Section html={page} slotMarker={'<div data-form-slot="3"></div>'}>
+    <StepForm
+      id="form-bewerbung"
+      variant="bewerbung"
+      fields={bewerbungFields}
+      subject="Neue Bewerbung"
+      doneTitle="Danke für deine Bewerbung!"
+      doneText="Wir haben deine Unterlagen erhalten und melden uns so schnell wie möglich bei dir."
+    />
+  </Section>
+</Base>
